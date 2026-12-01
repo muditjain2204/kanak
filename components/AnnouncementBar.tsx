@@ -2,9 +2,15 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Calendar, ShieldCheck, Sparkles } from "lucide-react";
 
 export default function AnnouncementBar() {
+  const pathname = usePathname();
+  if (pathname === "/") {
+    return null;
+  }
+
   return (
     <aside aria-label="Announcement" className="bg-[#2A2420] text-[#EFE8DC] text-[11px] font-sans tracking-widest uppercase border-b border-[#3D352E]/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">

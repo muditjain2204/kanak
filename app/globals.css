@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --font-royal: var(--font-cinzel), "Cinzel", Georgia, serif;
+  --font-editorial: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --background: #FAF7F2;
@@ -47,6 +49,14 @@ button {
   font-family: inherit;
   border: none;
   background: none;
+}
+
+.font-royal {
+  font-family: var(--font-royal);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
 }
 
 .font-serif {
@@ -162,4 +172,28 @@ button {
   background: rgba(250, 247, 242, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+@keyframes hero-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
+.animate-hero-marquee {
+  animation: hero-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.hero-marquee-wrapper:hover .animate-hero-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-marquee {
+    animation: none;
+  }
 }

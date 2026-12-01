@@ -1,85 +1,164 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+
+const HERO_GALLERY_PANELS = [
+  {
+    src: "/images/hero/panel-1.jpg",
+    alt: "Model adorned with heavy 22K gold chandbali earrings and layered royal gold choker necklace",
+    href: "/collections/bridal",
+    objectPosition: "object-[30%_34%]",
+  },
+  {
+    src: "/images/hero/panel-2.jpg",
+    alt: "Hand stacked with heavy sculpted 22K gold kadas, hammered cuff, and diamond statement rings",
+    href: "/collections/bracelets",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/images/hero/panel-3.jpg",
+    alt: "Heavy sculpted 22K yellow gold heritage collar necklace and matching gold stud earrings on raw silk",
+    href: "/collections/necklaces",
+    objectPosition: "object-[center_46%]",
+  },
+  {
+    src: "/images/hero/panel-4.jpg",
+    alt: "Heavy 22K gold crest signet ring, polki diamond band, and sculpted dome cocktail ring on stone",
+    href: "/collections/rings",
+    objectPosition: "object-[center_58%]",
+  },
+  {
+    src: "/images/hero/panel-5.jpg",
+    alt: "Wrists and hands draped in stacked heavy 22K gold bangles, chunky link bracelets, and diamond rings",
+    href: "/collections/modern-heirlooms",
+    objectPosition: "object-[center_52%]",
+  },
+];
+
+const GALLERY_TRACK_GROUPS = [0, 1, 2];
 
 export default function HeroSection() {
+  const [scrollOffset, setScrollOffset] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const handleScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        setScrollOffset(Math.min(window.scrollY * 0.22, 180));
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-r from-[#F6F0E6] via-[#FAF7F2] to-[#F3ECE0] border-b border-[#E8DEC8]">
-      {/* Subtle luxury background radial light */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#DFBE82]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-1/3 w-80 h-80 bg-[#B88D44]/10 rounded-full blur-3xl pointer-events-none" />
+    <section className="relative w-full overflow-hidden bg-[#0A0A0B] text-[#FAF7F2] border-b border-[#C5A059]/20">
+      {/* Subtle radial crown-light ambiance */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[320px] bg-[radial-gradient(ellipse_at_top,rgba(223,190,130,0.09),transparent_70%)]"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[580px] lg:min-h-[640px] items-center">
-          {/* Left Editorial Content (lg:col-span-6) */}
-          <div className="py-12 sm:py-16 lg:py-20 lg:col-span-6 z-10 space-y-6">
-            {/* Eyebrow */}
-            <div className="inline-flex items-center space-x-2">
-              <span className="w-6 h-px bg-[#B88D44]" />
-              <span className="text-[11px] sm:text-xs font-sans tracking-[0.25em] uppercase text-[#9E7335] font-semibold">
-                The Art of Adornment
-              </span>
-              <span className="w-6 h-px bg-[#B88D44]" />
-            </div>
+      {/* Centered Royal Hero Copy */}
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pt-5 sm:pt-7 lg:pt-8 text-center">
+        <h1 className="font-royal text-[25px] sm:text-4xl md:text-[42px] lg:text-[46px] xl:text-[50px] leading-[1.18] tracking-[0.07em] uppercase font-medium text-[#FAF7F2]">
+          ADORN YOUR AMBITION WITH
+          <br />
+          <span className="bg-gradient-to-b from-[#FFFFFF] via-[#F7EFE0] to-[#DEC598] bg-clip-text text-transparent">
+            EFFORTLESS RADIANCE
+          </span>
+        </h1>
 
-            {/* Headline */}
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[68px] leading-[1.08] text-[#1C1917] tracking-tight font-normal">
-              Timeless <br />
-              <span className="italic font-normal text-[#9E7335] bg-gradient-to-r from-[#9E7335] via-[#C5A059] to-[#805F35] bg-clip-text text-transparent">
-                Brilliance
-              </span>
-            </h1>
+        <p className="mt-3 sm:mt-4 max-w-[535px] mx-auto text-[13px] sm:text-[15px] text-[#A49F96] font-sans font-light leading-[1.6] tracking-[0.01em]">
+          Invest in pieces that reflect your journey brilliantly. Luxury jewellery that speaks for itself
+        </p>
 
-            {/* Supporting Copy */}
-            <p className="text-sm sm:text-base md:text-lg text-[#6B6156] font-sans font-light max-w-lg leading-relaxed">
-              Exquisite designs, masterfully crafted for life&apos;s most meaningful moments. Rare gemstones and certified solitaires set in pure 18K and 22K gold.
-            </p>
+        {/* Gold CTA Pill Button */}
+        <div className="mt-5 sm:mt-6 flex justify-center">
+          <Link
+            href="/collections/all"
+            className="group inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 rounded-full bg-gradient-to-r from-[#C9A057] via-[#E6C88A] to-[#BC8F3F] text-[#0A0A0B] text-xs sm:text-[13px] font-semibold tracking-[0.03em] border border-[#F5DFA9]/55 shadow-[0_6px_26px_rgba(212,175,55,0.28)] hover:shadow-[0_10px_34px_rgba(230,200,138,0.45)] hover:brightness-105 transition-all duration-300"
+          >
+            <span>Discover our collection</span>
+            <ChevronRight className="w-4 h-4 stroke-[2.2] text-[#0A0A0B] group-hover:translate-x-0.5 transition-transform" />
+          </Link>
+        </div>
+      </div>
 
-            {/* Action Buttons */}
-            <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Link
-                href="/collections/all"
-                className="btn-gold group"
-              >
-                <span>Discover Signature Pieces</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-
-              <Link
-                href="/consultation"
-                className="btn-outline-gold"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#B88D44]" />
-                <span>Bespoke Atelier</span>
-              </Link>
-            </div>
-
-            {/* Trust Micro-Badges */}
-            <div className="pt-6 border-t border-[#DFCEB8]/70 flex items-center space-x-6 text-[11px] text-[#7A7067] tracking-wider uppercase font-medium">
-              <div>• 100% Certified Diamonds</div>
-              <div>• BIS Hallmarked Gold</div>
-              <div>• Insured Doorstep Delivery</div>
+      {/* Signature 5-Panel Curved Concave Scrolling Heavy-Jewellery Gallery */}
+      <div className="relative w-full mt-6 sm:mt-8 lg:mt-9 pb-14 sm:pb-16 lg:pb-20">
+        <div className="hero-marquee-wrapper relative w-full h-[215px] sm:h-[265px] md:h-[305px] lg:h-[330px] xl:h-[350px] overflow-hidden">
+          {/* Page-scroll horizontal drift wrapper */}
+          <div
+            className="h-full will-change-transform"
+            style={{ transform: `translate3d(-${scrollOffset}px, 0, 0)` }}
+          >
+            {/* Seamless infinite horizontal marquee track */}
+            <div className="animate-hero-marquee flex w-max h-full">
+              {GALLERY_TRACK_GROUPS.map((groupIdx) => (
+                <div
+                  key={groupIdx}
+                  aria-hidden={groupIdx > 0}
+                  className="flex shrink-0 h-full gap-2 pr-2 sm:gap-3 sm:pr-3 lg:gap-4 lg:pr-4"
+                >
+                  {HERO_GALLERY_PANELS.map((panel) => (
+                    <Link
+                      key={`${groupIdx}-${panel.src}`}
+                      href={panel.href}
+                      tabIndex={groupIdx === 0 ? undefined : -1}
+                      aria-label={groupIdx === 0 ? panel.alt : undefined}
+                      className="group relative block h-full overflow-hidden bg-[#121214] w-[42vw] sm:w-[30vw] md:w-[calc((100vw-48px)/4)] lg:w-[calc((100vw-80px)/5)] shrink-0"
+                    >
+                      <Image
+                        src={panel.src}
+                        alt={groupIdx === 0 ? panel.alt : ""}
+                        fill
+                        priority={groupIdx === 0}
+                        sizes="(max-width: 640px) 42vw, (max-width: 768px) 30vw, 20vw"
+                        className={`object-cover ${panel.objectPosition} group-hover:scale-105 transition-transform duration-700 ease-out`}
+                      />
+                      <div className="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors duration-300" />
+                    </Link>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Right Model Photography (lg:col-span-6) */}
-          <div className="relative lg:col-span-6 h-[420px] sm:h-[500px] lg:h-[640px] w-full flex items-center justify-center lg:justify-end">
-            <div className="relative w-full max-w-lg lg:max-w-none h-full overflow-hidden rounded-2xl lg:rounded-none">
-              <Image
-                src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=85&w=1200&auto=format&fit=crop"
-                alt="Fine jewellery editorial model wearing KANAK diamond necklace and drop earrings"
-                fill
-                priority
-                className="object-cover object-top lg:object-center"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-              {/* Soft overlay vignette gradient to blend seamlessly into warm ivory */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#F6F0E6]/80 via-transparent to-transparent lg:bg-gradient-to-l lg:from-transparent lg:via-transparent lg:to-[#FAF7F2]" />
-            </div>
-          </div>
+          {/* Smooth Concave Top Arch Overlay */}
+          <svg
+            viewBox="0 0 1440 80"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-px left-0 w-full h-[22px] sm:h-[34px] md:h-[42px] lg:h-[48px] z-10"
+          >
+            <path
+              d="M-2,-2 L1442,-2 L1442,2 Q720,158 -2,2 Z"
+              fill="#0A0A0B"
+            />
+          </svg>
+
+          {/* Smooth Concave Bottom Arch Overlay */}
+          <svg
+            viewBox="0 0 1440 80"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-px left-0 w-full h-[20px] sm:h-[30px] md:h-[36px] lg:h-[42px] z-10"
+          >
+            <path
+              d="M-2,82 L1442,82 L1442,78 Q720,-78 -2,78 Z"
+              fill="#0A0A0B"
+            />
+          </svg>
         </div>
       </div>
     </section>

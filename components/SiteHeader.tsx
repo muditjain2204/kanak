@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Search,
   User,
@@ -21,6 +22,9 @@ import SearchModal from "./SearchModal";
 import CartDrawer from "./CartDrawer";
 
 export default function SiteHeader() {
+  const pathname = usePathname();
+  const isLandingPage = pathname === "/";
+
   const { cartCount, wishlistCount, openCart, toastMessage } = useCart();
   const { user, isAuthenticated, logout } = useAuth();
 
@@ -59,13 +63,235 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header
-        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
-          isScrolled
-            ? "bg-[#FAF7F2]/95 backdrop-blur-md shadow-xs border-b border-[#E8DEC8]"
-            : "bg-[#FAF7F2] border-b border-[#E8DEC8]/80"
-        }`}
-      >
+      {isLandingPage ? (
+        <header
+          className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+            isScrolled
+              ? "bg-[#0A0A0B]/95 backdrop-blur-md border-b border-white/10"
+              : "bg-[#0A0A0B] border-b border-transparent"
+          }`}
+        >
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="flex items-center justify-between h-16 sm:h-[72px]">
+              {/* Left Royal Brand Wordmark */}
+              <Link
+                href="/"
+                className="font-editorial font-semibold text-[28px] sm:text-[32px] tracking-[0.02em] text-[#FAF7F2] hover:text-[#E5CAA0] transition-colors leading-none"
+              >
+                Kanak
+              </Link>
+
+              {/* Center Navigation Links */}
+              <nav
+                aria-label="Primary"
+                className="hidden md:flex items-center space-x-8 lg:space-x-10 text-[13px] font-sans tracking-[0.02em]"
+              >
+                <Link
+                  href="/"
+                  className="text-white font-medium transition-colors"
+                >
+                  Home
+                </Link>
+                <Link
+                  href="/collections/all"
+                  className="text-[#9E9A92] hover:text-white transition-colors"
+                >
+                  Shop
+                </Link>
+                <Link
+                  href="/#craftsmanship"
+                  className="text-[#9E9A92] hover:text-white transition-colors"
+                >
+                  About
+                </Link>
+                <Link
+                  href="/contact"
+                  className="text-[#9E9A92] hover:text-white transition-colors"
+                >
+                  Contact us
+                </Link>
+              </nav>
+
+              {/* Right Auth Pills + Mobile Menu Trigger */}
+              <div className="flex items-center space-x-3">
+                {cartCount > 0 && (
+                  <button
+                    onClick={openCart}
+                    className="relative p-2 text-[#FAF7F2] hover:text-[#E5CAA0] transition-colors cursor-pointer"
+                    aria-label="Shopping bag"
+                  >
+                    <ShoppingBag className="w-4 h-4 stroke-[1.8]" />
+                    <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#C5A059] text-[#0A0A0B] text-[9px] font-bold flex items-center justify-center">
+                      {cartCount}
+                    </span>
+                  </button>
+                )}
+
+                <div className="hidden md:flex items-center space-x-3">
+                  {isAuthenticated ? (
+                    <>
+                      <Link
+                        href="/account"
+                        className="px-5 py-2 rounded-full border border-white/25 text-[#FAF7F2] text-xs font-medium tracking-wide hover:border-white/70 hover:bg-white/5 transition-all"
+                      >
+                        {user?.name?.split(" ")[0] || "Account"}
+                      </Link>
+                      <button
+                        onClick={logout}
+                        className="px-5 py-2 rounded-full bg-[#FAF7F2] text-[#0A0A0B] text-xs font-semibold tracking-wide hover:bg-[#EAE0CE] transition-all cursor-pointer"
+                      >
+                        Sign out
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <Link
+                        href="/sign-in"
+                        className="px-5 py-2 rounded-full border border-white/25 text-[#FAF7F2] text-xs font-medium tracking-wide hover:border-white/70 hover:bg-white/5 transition-all"
+                      >
+                        Log in
+                      </Link>
+                      <Link
+                        href="/sign-up"
+                        className="px-5 py-2 rounded-full bg-[#FAF7F2] text-[#0A0A0B] text-xs font-semibold tracking-wide hover:bg-[#EAE0CE] transition-all"
+                      >
+                        Sign up
+                      </Link>
+                    </>
+                  )}
+                </div>
+
+                {/* Mobile menu toggle */}
+                <button
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  className="md:hidden p-2 text-[#FAF7F2] hover:text-[#E5CAA0] cursor-pointer"
+                  aria-label="Toggle Navigation Menu"
+                >
+                  {isMobileMenuOpen ? (
+                    <X className="w-6 h-6 stroke-[1.8]" />
+                  ) : (
+                    <Menu className="w-6 h-6 stroke-[1.8]" />
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile Dark Obsidian Drawer */}
+          {isMobileMenuOpen && (
+            <div className="md:hidden bg-[#101012] border-t border-white/10 px-5 py-6 space-y-5">
+              <div className="space-y-3 text-sm font-sans">
+                <Link
+                  href="/"
+                  onClick={closeMobileMenu}
+                  className="block py-1.5 text-white font-medium"
+                >
+                  Home
+                </Link>
+                <Link
+                  href="/collections/all"
+                  onClick={closeMobileMenu}
+                  className="block py-1.5 text-[#B5B0A6] hover:text-white"
+                >
+                  Shop
+                </Link>
+                <Link
+                  href="/#craftsmanship"
+                  onClick={closeMobileMenu}
+                  className="block py-1.5 text-[#B5B0A6] hover:text-white"
+                >
+                  About
+                </Link>
+                <Link
+                  href="/contact"
+                  onClick={closeMobileMenu}
+                  className="block py-1.5 text-[#B5B0A6] hover:text-white"
+                >
+                  Contact us
+                </Link>
+              </div>
+
+              <div className="flex items-center space-x-4 pt-3 border-t border-white/10 text-xs text-[#B5B0A6]">
+                <button
+                  onClick={() => {
+                    closeMobileMenu();
+                    setIsSearchOpen(true);
+                  }}
+                  className="flex items-center space-x-1.5 hover:text-white cursor-pointer"
+                >
+                  <Search className="w-4 h-4" />
+                  <span>Search</span>
+                </button>
+                <Link
+                  href="/wishlist"
+                  onClick={closeMobileMenu}
+                  className="flex items-center space-x-1.5 hover:text-white"
+                >
+                  <Heart className="w-4 h-4" />
+                  <span>Wishlist ({wishlistCount})</span>
+                </Link>
+                <button
+                  onClick={() => {
+                    closeMobileMenu();
+                    openCart();
+                  }}
+                  className="flex items-center space-x-1.5 hover:text-white cursor-pointer"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>Bag ({cartCount})</span>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-3 pt-2">
+                {isAuthenticated ? (
+                  <>
+                    <Link
+                      href="/account"
+                      onClick={closeMobileMenu}
+                      className="flex-1 text-center py-2.5 rounded-full border border-white/25 text-[#FAF7F2] text-xs font-medium"
+                    >
+                      My Account
+                    </Link>
+                    <button
+                      onClick={() => {
+                        logout();
+                        closeMobileMenu();
+                      }}
+                      className="flex-1 text-center py-2.5 rounded-full bg-[#FAF7F2] text-[#0A0A0B] text-xs font-semibold cursor-pointer"
+                    >
+                      Sign out
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      href="/sign-in"
+                      onClick={closeMobileMenu}
+                      className="flex-1 text-center py-2.5 rounded-full border border-white/25 text-[#FAF7F2] text-xs font-medium"
+                    >
+                      Log in
+                    </Link>
+                    <Link
+                      href="/sign-up"
+                      onClick={closeMobileMenu}
+                      className="flex-1 text-center py-2.5 rounded-full bg-[#FAF7F2] text-[#0A0A0B] text-xs font-semibold"
+                    >
+                      Sign up
+                    </Link>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+        </header>
+      ) : (
+        <header
+          className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+            isScrolled
+              ? "bg-[#FAF7F2]/95 backdrop-blur-md shadow-xs border-b border-[#E8DEC8]"
+              : "bg-[#FAF7F2] border-b border-[#E8DEC8]/80"
+          }`}
+        >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 sm:h-22">
             {/* Left brand logo */}
@@ -352,6 +578,7 @@ export default function SiteHeader() {
           </div>
         )}
       </header>
+      )}
 
       {/* Floating Toast notification */}
       {toastMessage && (
